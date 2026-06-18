@@ -127,12 +127,13 @@ These are generators — they print to stdout, never write or gate — so they'r
 to run against any repo.
 
 `scan`/`check` work on Go (native `go/ast`), Python (embedded `python3`),
-TypeScript/TSX (embedded `node` + the TypeScript compiler), and Rust (an embedded
-`syn` helper, built once and cached on the first `.rs` scan). Each language needs its
-own toolchain present for that language's targets — `python3` for `.py`,
-`node`+`typescript` for `.ts`, `cargo` for `.rs` (the same toolchain you already build
-that code with; `CALQUE_RUST_EXTRACTOR` can point at a prebuilt binary to skip the
-build).
+TypeScript/TSX (embedded `node` + the TypeScript compiler), Rust (an embedded
+`syn` helper, built once and cached on the first `.rs` scan), and Elixir (an
+embedded `extract_ex.exs` run through `elixir`'s own `Code.string_to_quoted`). Each
+language needs its own toolchain present for that language's targets — `python3` for
+`.py`, `node`+`typescript` for `.ts`, `cargo` for `.rs`, `elixir` for `.ex`/`.exs`
+(the same toolchain you already build that code with; `CALQUE_RUST_EXTRACTOR` /
+`CALQUE_ELIXIR` can point at a prebuilt binary or interpreter).
 
 ## The loop
 

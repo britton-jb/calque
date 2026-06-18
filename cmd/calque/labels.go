@@ -77,6 +77,8 @@ func langOf(path string) string {
 		return "javascript"
 	case ".rs":
 		return "rust"
+	case ".ex", ".exs":
+		return "elixir"
 	default:
 		return "other"
 	}

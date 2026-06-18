@@ -18,6 +18,8 @@ var extractors = map[string]func(paths []string, root string) ([]*FuncSig, error
 	".ts":  extractTSBatch,
 	".tsx": extractTSBatch,
 	".rs":  extractRustBatch,
+	".ex":  extractExBatch,
+	".exs": extractExBatch,
 }
 
 // codeExts are extensions calque considers "code" — used to count files skipped
@@ -25,11 +27,13 @@ var extractors = map[string]func(paths []string, root string) ([]*FuncSig, error
 var codeExts = set{
 	".go": {}, ".py": {}, ".ts": {}, ".tsx": {}, ".js": {}, ".jsx": {},
 	".rs": {}, ".java": {}, ".rb": {}, ".c": {}, ".cc": {}, ".cpp": {}, ".h": {},
+	".ex": {}, ".exs": {},
 }
 
 var sourceSkipDirs = set{
 	".git": {}, "node_modules": {}, "vendor": {}, "dist": {}, "build": {},
 	"target": {}, ".calque": {}, ".venv": {}, "__pycache__": {}, "testdata": {},
+	"_build": {}, "deps": {},
 }
 
 // ScanStats summarizes what a walk covered.
